@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Data Kos</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <style>
+        body { padding: 20px; font-family: Arial; }
+        input { margin: 5px; padding: 5px; }
+        button { padding: 5px 10px; }
+    </style>
+</head>
+<body>
+    <h3>Form Input tipe kos</h3>
+    <input type="text" id="nama" placeholder="tipe kos">
+    <input type="text" id="harga" placeholder="Harga">
+    <button onclick="tambahData()">Tambah</button>
+    <hr>
+    <table id="table1" class="display cell-border" style="width:100%">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama kos</th>
+                <th>Harga Per kamar</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>kos wc  luar</td>
+                <td>Rp 350.000</td>
+                <td><button onclick="hapusData(this)">Hapus</button></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>kos wc dalam</td>
+                <td>Rp 500.000</td>
+                <td><button onclick="hapusData(this)">Hapus</button></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>kos ber AC</td>
+                <td>Rp 750.000</td>
+                <td><button onclick="hapusData(this)">Hapus</button></td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script>
+        let table;
+        $(document).ready(function() {
+            table = $('#table1').DataTable();
+        });
+        function tambahData() {
+            let nama = $('#nama').val();
+            let harga = $('#harga').val();
+            if(nama === "" || harga === "") {
+                alert("Isi semua data!");
+                return;
+            }
+            table.row.add([
+                table.rows().count() + 1,
+                nama,
+                harga,
+                '<button onclick="hapusData(this)">Hapus</button>'
+            ]).draw();
+            $('#nama').val('');
+            $('#harga').val('');
+        }
+        function hapusData(btn) {
+            table.row($(btn).parents('tr')).remove().draw();
+        }
+    </script>
+
+</body>
+</html>
